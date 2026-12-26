@@ -61,16 +61,26 @@ b,strong{font-weight:600;color:var(--white)}
 .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 var(--gutter)}
 @media (min-width:640px){:root{--gutter:32px}}
 
-/* Header */
-.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:20px;padding-bottom:20px}
+/* Header + Accessible Pure-CSS Mobile Menu */
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:20px;padding-bottom:20px;position:relative}
 .brand{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:var(--white)}
 .brand img{width:22px;height:34px}
 .wordmark{font:300 14px/1 var(--display);letter-spacing:.5em;text-transform:uppercase;color:var(--white)}
 .nav{display:none}
+.mob-nav{position:relative}
+.mob-nav summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--line);border-radius:40px;font:400 13.5px/1 var(--text);color:var(--white);background:var(--night)}
+.mob-nav summary::-webkit-details-marker{display:none}
+.mob-nav[open] summary{border-color:var(--gold);color:var(--gold)}
+.mob-drawer{position:absolute;right:0;top:calc(100% + 10px);min-width:224px;background:#0e0e0e;border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:4px;z-index:50;box-shadow:0 16px 40px rgba(0,0,0,.85)}
+.mob-drawer a{padding:11px 14px;border-radius:10px;text-decoration:none;font:400 15px/1.2 var(--text);color:var(--mist)}
+.mob-drawer a:hover{background:var(--graphite);color:var(--white)}
+.mob-drawer a.mob-cta{margin-top:6px;background:var(--white);color:#000;font-weight:600;text-align:center;border-radius:40px}
 @media (min-width:900px){
-  .nav{display:flex;gap:28px;font:400 14px/1 var(--text)}
+  .mob-nav{display:none}
+  .nav{display:flex;gap:24px;font:400 14px/1 var(--text)}
   .nav a{color:var(--mist);text-decoration:none}
   .nav a:hover{color:var(--white)}
+  .nav a.nav-gold{color:var(--gold)}
 }
 
 /* Hero */
@@ -79,9 +89,12 @@ b,strong{font-weight:600;color:var(--white)}
 .eyebrow{font:400 12.5px/1.5 var(--text);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
 h1{font:200 clamp(40px,9.6vw,60px)/1.08 var(--display);letter-spacing:.01em;color:var(--white);margin:0 0 18px}
 .lead{font-size:18px;line-height:1.6;color:var(--mist);max-width:31em;margin:0 auto}
-.cta{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:22px}
+.cta{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:22px}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}
 .badge{display:inline-block;line-height:0;border-radius:12px}
 .badge img{width:216px;height:auto}
+.ghost-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:40px;border:1px solid var(--line);background:#0f1014;color:var(--white);text-decoration:none;font:400 14px/1.2 var(--text)}
+.ghost-btn:hover{border-color:var(--gold);color:var(--gold)}
 .trial{font:400 14.5px/1.55 var(--text);color:var(--mist);margin:0;max-width:26em}
 .ds-hero{font:400 14.5px/1.55 var(--text);color:var(--white);margin:16px auto 0;padding-top:14px;border-top:1px solid var(--line);max-width:26em}
 
@@ -94,6 +107,7 @@ h1{font:200 clamp(40px,9.6vw,60px)/1.08 var(--display);letter-spacing:.01em;colo
   .hero-copy{text-align:left}
   .lead{margin:0}
   .hero .cta{align-items:flex-start}
+  .cta-row{justify-content:flex-start}
   .hero .badge{margin-left:-13px}
   .ds-hero{margin-left:0}
 }
@@ -105,6 +119,35 @@ h2{font:300 clamp(28px,4.2vw,40px)/1.18 var(--display);color:var(--white);margin
 h3{font:400 20px/1.35 var(--display);color:var(--white);margin:0 0 8px}
 .intro{max-width:40em}
 .muted{color:var(--ash)}
+
+/* Short videos (click-to-play, zero third-party requests until clicked) */
+.demo-grid{display:grid;gap:24px;margin-top:32px}
+@media (min-width:860px){.demo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
+.demo-card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0a0a0c;display:flex;flex-direction:column}
+.video-stage{position:relative;aspect-ratio:16/9;background:#050608;overflow:hidden}
+.video-stage img{width:100%;height:100%;object-fit:cover;filter:brightness(.76);transition:transform .35s ease,filter .25s ease}
+.video-trigger{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.35) 100%);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--white);font:500 15px/1.3 var(--text)}
+.video-trigger:hover .play-circle{transform:scale(1.06);background:var(--gold);color:#000}
+.video-stage:hover img{transform:scale(1.03);filter:brightness(.86)}
+.play-circle{width:68px;height:68px;border-radius:50%;background:rgba(15,16,22,.88);border:2px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;transition:transform .2s ease,background .2s ease,color .2s ease}
+.play-tri{width:0;height:0;margin-left:5px;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:20px solid currentColor}
+.play-label{padding:6px 14px;border-radius:999px;background:rgba(10,11,15,.86);border:1px solid rgba(255,255,255,.18);font:400 13.5px/1.2 var(--text)}
+.video-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.demo-body{padding:20px 22px 22px}
+.demo-body h3{margin:0 0 8px}
+.demo-body p{margin:0 0 12px;font-size:15.5px;color:var(--mist)}
+.demo-meta{font:400 13.5px/1.4 var(--text);color:var(--ash);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* 1-Tap Share Bar */
+.share-box{border:1px solid var(--line);border-radius:24px;padding:34px 22px;text-align:center;background:#09090b}
+@media (min-width:640px){.share-box{padding:44px 40px}}
+.share-sub{max-width:34em;margin:0 auto 24px;color:var(--mist)}
+.share-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.sbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:40px;border:1px solid var(--line);background:#14151a;color:var(--white);text-decoration:none;font:400 14.5px/1.2 var(--text);cursor:pointer}
+.sbtn:hover{border-color:var(--gold);background:#1d1f26;color:var(--white)}
+.sbtn-primary{background:var(--gold);border-color:var(--gold);color:#000;font-weight:600}
+.sbtn-primary:hover{background:#f2c65e;border-color:#f2c65e;color:#000}
+.share-toast{min-height:22px;margin:14px 0 0;font:400 14px/1.4 var(--text);color:var(--gold)}
 
 /* Steps */
 .steps{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:16px}
@@ -206,7 +249,9 @@ footer{border-top:1px solid var(--line);padding:64px 0 48px;text-align:center}
   "image": "https://gatozangado.github.io/sominus/assets/og.jpg",
   "installUrl": "https://play.google.com/store/apps/details?id=com.marcos.sominus",
   "sameAs": [
-    "https://play.google.com/store/apps/details?id=com.marcos.sominus"
+    "https://play.google.com/store/apps/details?id=com.marcos.sominus",
+    "https://www.instagram.com/sominusapp/",
+    "https://www.youtube.com/@sominusapp"
   ],
   "inLanguage": [
     "en",
@@ -238,13 +283,29 @@ footer{border-top:1px solid var(--line);padding:64px 0 48px;text-align:center}
     <span class="wordmark" aria-hidden="true">Sominus</span>
   </a>
   <nav class="nav" aria-label="Sections">
+    <a href="#watch-demo">Videos</a>
     <a href="#how">How it works</a>
     <a href="#media">Media Mode</a>
     <a href="#drive">Drive Mode</a>
     <a href="#works-with">Works with</a>
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
+    <a href="#share" class="nav-gold">Share</a>
   </nav>
+  <details class="mob-nav">
+    <summary aria-label="Open menu">Menu</summary>
+    <div class="mob-drawer">
+      <a href="#watch-demo">Short videos</a>
+      <a href="#how">How it works</a>
+      <a href="#media">Media Mode</a>
+      <a href="#drive">Drive Mode</a>
+      <a href="#works-with">Works with</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#share">Share Sominus</a>
+      <a class="mob-cta" href="https://play.google.com/store/apps/details?id=com.marcos.sominus&amp;utm_source=website&amp;utm_medium=landing&amp;utm_campaign=mobile_nav">Google Play</a>
+    </div>
+  </details>
 </header>
 
 <main id="main">
@@ -256,9 +317,13 @@ footer{border-top:1px solid var(--line);padding:64px 0 48px;text-align:center}
       <h1 id="hero-title">Your show can wait.</h1>
       <p class="lead">Sominus pauses what you're watching on your phone, a Bluetooth-connected TV, or your PC when your heart rate drops to the level you set.</p>
       <div class="cta">
-        <a class="badge" href="https://play.google.com/store/apps/details?id=com.marcos.sominus&amp;utm_source=website&amp;utm_medium=landing&amp;utm_campaign=hero">
-          <img src="assets/get-it-on-google-play.png" alt="Get it on Google Play" width="646" height="250">
-        </a>
+        <div class="cta-row">
+          <a class="badge" href="https://play.google.com/store/apps/details?id=com.marcos.sominus&amp;utm_source=website&amp;utm_medium=landing&amp;utm_campaign=hero">
+            <img src="assets/get-it-on-google-play.png" alt="Get it on Google Play" width="646" height="250">
+          </a>
+          <a class="ghost-btn" href="#watch-demo">&#9654; Short videos</a>
+          <a class="ghost-btn" href="#share">Share</a>
+        </div>
         <p class="trial">Try everything free for 7 days, then unlock Sominus with a single one-time purchase.</p>
       </div>
       <p class="ds-hero">Not a safety or medical device. If you feel drowsy, stop and rest.</p>
@@ -274,6 +339,78 @@ footer{border-top:1px solid var(--line);padding:64px 0 48px;text-align:center}
       </picture>
       <span class="tag" aria-hidden="true">Illustration</span>
     </figure>
+  </section>
+
+  <!-- SHORT VIDEOS (CLICK-TO-PLAY, ZERO THIRD-PARTY REQUESTS UNTIL CLICKED) -->
+  <section class="section" id="watch-demo" aria-labelledby="demo-title">
+    <div class="wrap">
+      <p class="eyebrow">Short videos</p>
+      <h2 id="demo-title">See both modes in under 20 seconds.</h2>
+      <p class="intro">Both videos are illustrations. Nothing loads from third-party servers until you tap play.</p>
+      <div class="demo-grid">
+        <article class="demo-card">
+          <div class="video-stage" data-vid="tzi2CAWzoNs" data-title="Sominus Media Mode illustration (17 seconds)">
+            <img src="assets/scene-1600.webp" width="1600" height="1067" loading="lazy" alt="Illustration preview of Sominus Media Mode: a paused TV in a lamp-lit living room.">
+            <button type="button" class="video-trigger" aria-label="Play Media Mode 17-second illustration video">
+              <span class="play-circle"><span class="play-tri" aria-hidden="true"></span></span>
+              <span class="play-label">Play Media Mode (17s)</span>
+            </button>
+          </div>
+          <div class="demo-body">
+            <h3>Media Mode</h3>
+            <p>When your heart rate drops to the level you set, Sominus can pause what you're watching on your phone, a Bluetooth-connected TV, or your PC.</p>
+            <div class="demo-meta">
+              <span>Not a safety or medical device. If you feel drowsy, stop and rest.</span>
+              <a href="https://youtu.be/tzi2CAWzoNs" rel="noopener">Open video link</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="video-stage" data-vid="F_22g9MGS6Y" data-title="Sominus Drive Mode illustration (18 seconds)">
+            <img src="assets/drive-ui.webp" width="600" height="534" loading="lazy" alt="Preview of Sominus Drive Mode controls on the phone app.">
+            <button type="button" class="video-trigger" aria-label="Play Drive Mode 18-second illustration video">
+              <span class="play-circle"><span class="play-tri" aria-hidden="true"></span></span>
+              <span class="play-label">Play Drive Mode (18s)</span>
+            </button>
+          </div>
+          <div class="demo-body">
+            <h3>Drive Mode</h3>
+            <p>When your heart rate drops to the warning level you choose, your watch vibrates and sounds an alarm. An extra nudge, never a reason to keep driving.</p>
+            <div class="demo-meta">
+              <span>Not a safety device. If you feel drowsy, stop and rest.</span>
+              <a href="https://youtu.be/F_22g9MGS6Y" rel="noopener">Open video link</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1-TAP SHARE BAR -->
+  <section class="section" id="share" aria-labelledby="share-title">
+    <div class="wrap">
+      <div class="share-box">
+        <p class="eyebrow">Share Sominus</p>
+        <h2 id="share-title">Send this page in one tap.</h2>
+        <p class="share-sub">Share a plain-English overview of Sominus with a friend, partner, or group chat.</p>
+        <div class="share-actions">
+          <button type="button" class="sbtn sbtn-primary" id="btn-native-share">Share (1-tap)</button>
+          <a class="sbtn" target="_blank" rel="noopener"
+             href="https://wa.me/?text=Your%20show%20can%20wait.%20Sominus%20can%20pause%20what%20you%27re%20watching%20on%20your%20phone%2C%20a%20Bluetooth-connected%20TV%2C%20or%20your%20PC%20when%20your%20heart%20rate%20drops%20to%20the%20level%20you%20set%3A%20https%3A%2F%2Fgatozangado.github.io%2Fsominus%2F">WhatsApp</a>
+          <button type="button" class="sbtn" id="btn-copy-link">Copy link</button>
+          <a class="sbtn" target="_blank" rel="noopener"
+             href="https://www.reddit.com/submit?url=https%3A%2F%2Fgatozangado.github.io%2Fsominus%2F&amp;title=Sominus%20%E2%80%94%20Wear%20OS%20and%20Android%20app%20that%20can%20pause%20your%20phone%2C%20Bluetooth%20TV%2C%20or%20PC%20when%20your%20heart%20rate%20drops">Reddit</a>
+          <a class="sbtn" target="_blank" rel="noopener"
+             href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgatozangado.github.io%2Fsominus%2F">Facebook</a>
+          <a class="sbtn" target="_blank" rel="noopener"
+             href="https://twitter.com/intent/tweet?text=Your%20show%20can%20wait.%20Sominus%20can%20pause%20your%20phone%2C%20Bluetooth-connected%20TV%2C%20or%20PC%20when%20your%20heart%20rate%20drops%20to%20the%20level%20you%20set%3A&amp;url=https%3A%2F%2Fgatozangado.github.io%2Fsominus%2F">X</a>
+          <a class="sbtn"
+             href="mailto:?subject=Sominus%20%E2%80%94%20Pulse%20Alarm%20%26%20Pause&amp;body=Your%20show%20can%20wait.%20Sominus%20can%20pause%20what%20you%27re%20watching%20on%20your%20phone%2C%20a%20Bluetooth-connected%20TV%2C%20or%20your%20PC%20when%20your%20heart%20rate%20drops%20to%20the%20level%20you%20set.%0A%0Ahttps%3A%2F%2Fgatozangado.github.io%2Fsominus%2F">Email</a>
+        </div>
+        <p class="share-toast" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
   </section>
 
   <!-- HOW IT WORKS -->
@@ -320,7 +457,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 48px;text-align:center}
       <figure class="ui">
         <div class="screen">
           <img src="assets/media-ui.webp" width="600" height="671" loading="lazy"
-               alt="Phone screen showing the Sominus Media Mode controls: dim screen, learning, output set to this phone, and the auto-pause level.">
+               alt="Phone screen showing the Sominus Media Mode controls: dim screen, learning, output set to this phone, and the pause level.">
         </div>
         <figcaption>The Media Mode screen in the Sominus phone app.</figcaption>
       </figure>
@@ -525,6 +662,8 @@ footer{border-top:1px solid var(--line);padding:64px 0 48px;text-align:center}
     </div>
     <ul class="foot-links">
       <li><a href="https://play.google.com/store/apps/details?id=com.marcos.sominus&amp;utm_source=website&amp;utm_medium=landing&amp;utm_campaign=footer">Google Play</a></li>
+      <li><a href="https://www.instagram.com/sominusapp/" rel="noopener">Instagram (@sominusapp)</a></li>
+      <li><a href="https://www.youtube.com/@sominusapp" rel="noopener">Official videos (@sominusapp)</a></li>
       <li><a href="pc.html">Sominus Desktop for Windows</a></li>
       <li><a href="sominus.html">Privacy policy</a></li>
       <li><a href="connector.html">Sominus Connector privacy policy</a></li>
@@ -537,5 +676,77 @@ footer{border-top:1px solid var(--line);padding:64px 0 48px;text-align:center}
     </div>
   </div>
 </footer>
+
+<script>
+(function(){
+  var shareUrl = "https://gatozangado.github.io/sominus/";
+  var shareTitle = "Sominus: Pulse Alarm & Pause";
+  var shareText = "Your show can wait. Sominus can pause what you're watching on your phone, a Bluetooth-connected TV, or your PC when your heart rate drops to the level you set:";
+  var statusEl = document.getElementById("share-status");
+
+  function setStatus(msg){
+    if(!statusEl) return;
+    statusEl.textContent = msg;
+    clearTimeout(statusEl._t);
+    statusEl._t = setTimeout(function(){ statusEl.textContent = ""; }, 4000);
+  }
+
+  function copyLink(){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(shareUrl).then(function(){
+        setStatus("Link copied.");
+      }).catch(function(){
+        setStatus("Copy this link: " + shareUrl);
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = shareUrl;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "absolute";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); setStatus("Link copied."); }
+      catch(e){ setStatus("Copy this link: " + shareUrl); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  var nativeBtn = document.getElementById("btn-native-share");
+  if(nativeBtn){
+    nativeBtn.addEventListener("click", function(){
+      if(navigator.share){
+        navigator.share({ title: shareTitle, text: shareText, url: shareUrl }).catch(function(){});
+      } else {
+        copyLink();
+      }
+    });
+  }
+
+  var copyBtn = document.getElementById("btn-copy-link");
+  if(copyBtn){
+    copyBtn.addEventListener("click", copyLink);
+  }
+
+  var stages = document.querySelectorAll(".video-stage[data-vid]");
+  for(var i = 0; i < stages.length; i++){
+    (function(stage){
+      var btn = stage.querySelector(".video-trigger");
+      if(!btn) return;
+      btn.addEventListener("click", function(){
+        var id = stage.getAttribute("data-vid");
+        var title = stage.getAttribute("data-title") || "Sominus video";
+        var iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
+        iframe.title = title;
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        stage.innerHTML = "";
+        stage.appendChild(iframe);
+      });
+    })(stages[i]);
+  }
+})();
+</script>
 </body>
 </html>

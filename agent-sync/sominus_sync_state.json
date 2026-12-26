@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "updated_at": "2026-12-27T08:30:00+11:00",
+  "updated_by": "agy-synced-with-claude",
+  "scope": "SOMINUS_ONLY_ZERO_GAME_2026",
+  "firewalls": {
+    "allowed_github_repo": "https://github.com/gatozangado/sominus.git",
+    "allowed_youtube_connection_id": "023051ff-fafc-8548-9110-5559028a37c1",
+    "allowed_youtube_channel_id": "UCHrEVfoUSTJItR1ya1oh6Ew",
+    "forbidden_youtube_connection_ids": [
+      "02e98d1f-3ff2-805b-a681-2ee81e4b5a47"
+    ],
+    "allowed_instagram_connection_id": "0212e85e-51b2-800e-8bee-684400d620ed",
+    "allowed_instagram_page_id": "17841435352042476",
+    "shared_gdrive_folder_id": "1rv-QoQqzD7AjS3hQ8HY9i9wgsdG_9FSR"
+  },
+  "division_of_work": {
+    "claude_desktop": {
+      "instagram_730pm_sydney": ["2026-12-30", "2027-01-02", "2027-01-06", "2027-01-09", "2027-01-13", "2027-01-16", "2027-01-20"],
+      "instagram_planned_730pm_sydney": ["2027-01-23", "2027-01-25", "2027-01-27", "2027-01-30"],
+      "youtube_shorts_730pm_sydney": ["2026-12-28", "2027-01-04", "2027-01-11", "2027-01-18"],
+      "owns": ["scheduled_posts_above", "comment_replies", "monday_numbers", "reddit_copy", "jan_4_creator_and_news_emails"]
+    },
+    "agy_laptop_and_cloud": {
+      "zapier_workflow_id": "01a2b40f-ff06-702e-8777-b4b7b6b4dcef",
+      "schedule": "everyWeek Tuesday & Friday (dow: ['1','4']) at 7:15 PM Australia/Sydney",
+      "non_looping": true,
+      "instagram_cooldown_hours": 18,
+      "active_zero_person_videos": [
+        "clean_01_no_subscription",
+        "clean_02_privacy_no_account",
+        "clean_03_not_a_timer",
+        "clean_04_windows_pc_wifi"
+      ],
+      "held_back_videos": [
+        "bedtime_podcast_01",
+        "drive_mode_highway_02",
+        "late_night_series_03",
+        "audiobook_chapter_04",
+        "laptop_youtube_sleep_05",
+        "galaxy_watch_night_06",
+        "pixel_watch_routine_08",
+        "privacy_zero_cloud_09",
+        "weekend_movie_couch_10",
+        "night_shift_drive_11",
+        "couple_tv_night_12"
+      ],
+      "carousels_status": "held_unposted_awaiting_claude_copy_review_and_thu_or_sun_slot",
+      "owns": ["tue_fri_zapier_videos", "carousels_after_copy_ok", "website_index_and_sitemap"],
+      "sends_outreach_emails": false
+    }
+  },
+  "website_pages_changed_2026_12_27": ["index.html", "sitemap.xml"],
+  "website_pages_untouched": ["pc.html", "sominus.html", "connector.html"]
+}
