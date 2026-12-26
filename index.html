@@ -120,9 +120,8 @@ h3{font:400 20px/1.35 var(--display);color:var(--white);margin:0 0 8px}
 .intro{max-width:40em}
 .muted{color:var(--ash)}
 
-/* Short videos (click-to-play, zero third-party requests until clicked) */
-.demo-grid{display:grid;gap:24px;margin-top:32px}
-@media (min-width:860px){.demo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
+/* Short video (click-to-play, zero third-party requests until clicked) */
+.demo-single{max-width:720px;margin:32px auto 0}
 .demo-card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0a0a0c;display:flex;flex-direction:column}
 .video-stage{position:relative;aspect-ratio:16/9;background:#050608;overflow:hidden}
 .video-stage img{width:100%;height:100%;object-fit:cover;filter:brightness(.76);transition:transform .35s ease,filter .25s ease}
@@ -283,7 +282,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 48px;text-align:center}
     <span class="wordmark" aria-hidden="true">Sominus</span>
   </a>
   <nav class="nav" aria-label="Sections">
-    <a href="#watch-demo">Videos</a>
+    <a href="#watch-demo">Video</a>
     <a href="#how">How it works</a>
     <a href="#media">Media Mode</a>
     <a href="#drive">Drive Mode</a>
@@ -295,7 +294,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 48px;text-align:center}
   <details class="mob-nav">
     <summary aria-label="Open menu">Menu</summary>
     <div class="mob-drawer">
-      <a href="#watch-demo">Short videos</a>
+      <a href="#watch-demo">17s video</a>
       <a href="#how">How it works</a>
       <a href="#media">Media Mode</a>
       <a href="#drive">Drive Mode</a>
@@ -321,7 +320,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 48px;text-align:center}
           <a class="badge" href="https://play.google.com/store/apps/details?id=com.marcos.sominus&amp;utm_source=website&amp;utm_medium=landing&amp;utm_campaign=hero">
             <img src="assets/get-it-on-google-play.png" alt="Get it on Google Play" width="646" height="250">
           </a>
-          <a class="ghost-btn" href="#watch-demo">&#9654; Short videos</a>
+          <a class="ghost-btn" href="#watch-demo">&#9654; 17s video</a>
           <a class="ghost-btn" href="#share">Share</a>
         </div>
         <p class="trial">Try everything free for 7 days, then unlock Sominus with a single one-time purchase.</p>
@@ -341,13 +340,13 @@ footer{border-top:1px solid var(--line);padding:64px 0 48px;text-align:center}
     </figure>
   </section>
 
-  <!-- SHORT VIDEOS (CLICK-TO-PLAY, ZERO THIRD-PARTY REQUESTS UNTIL CLICKED) -->
+  <!-- SHORT VIDEO (CLICK-TO-PLAY, ZERO THIRD-PARTY REQUESTS UNTIL CLICKED) -->
   <section class="section" id="watch-demo" aria-labelledby="demo-title">
     <div class="wrap">
-      <p class="eyebrow">Short videos</p>
-      <h2 id="demo-title">See both modes in under 20 seconds.</h2>
-      <p class="intro">Both videos are illustrations. Nothing loads from third-party servers until you tap play.</p>
-      <div class="demo-grid">
+      <p class="eyebrow">Short video</p>
+      <h2 id="demo-title">See Media Mode in 17 seconds.</h2>
+      <p class="intro">The video is an illustration. Nothing loads from third-party servers until you tap play.</p>
+      <div class="demo-single">
         <article class="demo-card">
           <div class="video-stage" data-vid="tzi2CAWzoNs" data-title="Sominus Media Mode illustration (17 seconds)">
             <img src="assets/scene-1600.webp" width="1600" height="1067" loading="lazy" alt="Illustration preview of Sominus Media Mode: a paused TV in a lamp-lit living room.">
@@ -362,24 +361,6 @@ footer{border-top:1px solid var(--line);padding:64px 0 48px;text-align:center}
             <div class="demo-meta">
               <span>Not a safety or medical device. If you feel drowsy, stop and rest.</span>
               <a href="https://youtu.be/tzi2CAWzoNs" rel="noopener">Open video link</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="demo-card">
-          <div class="video-stage" data-vid="F_22g9MGS6Y" data-title="Sominus Drive Mode illustration (18 seconds)">
-            <img src="assets/drive-ui.webp" width="600" height="534" loading="lazy" alt="Preview of Sominus Drive Mode controls on the phone app.">
-            <button type="button" class="video-trigger" aria-label="Play Drive Mode 18-second illustration video">
-              <span class="play-circle"><span class="play-tri" aria-hidden="true"></span></span>
-              <span class="play-label">Play Drive Mode (18s)</span>
-            </button>
-          </div>
-          <div class="demo-body">
-            <h3>Drive Mode</h3>
-            <p>When your heart rate drops to the warning level you choose, your watch vibrates and sounds an alarm. An extra nudge, never a reason to keep driving.</p>
-            <div class="demo-meta">
-              <span>Not a safety device. If you feel drowsy, stop and rest.</span>
-              <a href="https://youtu.be/F_22g9MGS6Y" rel="noopener">Open video link</a>
             </div>
           </div>
         </article>
